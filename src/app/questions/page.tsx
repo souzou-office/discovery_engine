@@ -38,9 +38,9 @@ export default function QuestionsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-white">Question Candidates</h1>
+          <h1 className="text-xl font-bold text-white">問い候補一覧</h1>
           <p className="text-sm text-[var(--muted)] mt-1">
-            {questions.length} question(s) generated
+            {questions.length}件の問いが生成済み
           </p>
         </div>
         <button
@@ -50,7 +50,7 @@ export default function QuestionsPage() {
           }}
           className="px-3 py-1.5 rounded-md text-xs text-[var(--muted)] hover:text-white border border-[var(--card-border)] hover:border-white/20 transition-colors"
         >
-          Refresh
+          更新
         </button>
       </div>
 
@@ -67,23 +67,23 @@ export default function QuestionsPage() {
             }`}
           >
             {f === "all"
-              ? "All"
+              ? "すべて"
               : f === "novel"
-                ? "Novel Only"
-                : "High Score"}
+                ? "新規発見のみ"
+                : "高スコア"}
           </button>
         ))}
       </div>
 
       {/* Questions List */}
       {loading ? (
-        <p className="text-sm text-[var(--muted)]">Loading...</p>
+        <p className="text-sm text-[var(--muted)]">読み込み中...</p>
       ) : filtered.length === 0 ? (
         <div className="border border-[var(--card-border)] rounded-lg bg-[var(--card)] p-8 text-center">
           <p className="text-sm text-[var(--muted)]">
             {questions.length === 0
-              ? "No questions generated yet. Run the engine first."
-              : "No questions match the current filter."}
+              ? "まだ問いが生成されていません。先にエンジンを実行してください。"
+              : "現在のフィルタに一致する問いがありません。"}
           </p>
         </div>
       ) : (

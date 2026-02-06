@@ -45,11 +45,11 @@ export default function EnginePage() {
         setResult(data.data);
         setStatus(data.data.status);
       } else {
-        setError(data.error || "Engine failed");
+        setError(data.error || "エンジンの実行に失敗しました");
         setStatus("error");
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Unknown error");
+      setError(err instanceof Error ? err.message : "不明なエラー");
       setStatus("error");
     }
   }
@@ -57,23 +57,23 @@ export default function EnginePage() {
   const strategies = [
     {
       value: "negation",
-      label: "Negation Search",
-      desc: "Search for papers that negate the seed paper's claims",
+      label: "否定検索",
+      desc: "シード論文の主張を否定する論文を検索する",
     },
     {
       value: "same_topic",
-      label: "Same Topic",
-      desc: "Find papers on the same topic with different conclusions",
+      label: "同一トピック検索",
+      desc: "同じトピックで異なる結論に達した論文を探す",
     },
     {
       value: "premise_contradiction",
-      label: "Premise Contradiction",
-      desc: "Find papers whose conclusions undermine the seed's premises",
+      label: "前提矛盾検索",
+      desc: "シード論文の前提を覆す結論を持つ論文を探す",
     },
     {
       value: "temporal",
-      label: "Temporal",
-      desc: "Find papers that may have updated or overturned the findings",
+      label: "時系列矛盾検索",
+      desc: "知見を更新・覆した可能性のある論文を探す",
     },
   ];
 
@@ -82,10 +82,10 @@ export default function EnginePage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-bold text-white">
-            Contradiction Engine
+            矛盾発見エンジン
           </h1>
           <p className="text-sm text-[var(--muted)] mt-1">
-            ReAct reasoning loop for discovering scientific contradictions
+            ReActループによる科学的矛盾の自動探索
           </p>
         </div>
         <StatusIndicator status={status} />
@@ -93,19 +93,19 @@ export default function EnginePage() {
 
       {/* Configuration */}
       <div className="border border-[var(--card-border)] rounded-lg bg-[var(--card)] p-4 space-y-4">
-        <h2 className="text-sm font-medium text-white">Configuration</h2>
+        <h2 className="text-sm font-medium text-white">設定</h2>
 
         {/* Seed Paper */}
         <div>
           <label className="block text-xs text-[var(--muted)] mb-1">
-            Seed Paper (optional - random if not selected)
+            シード論文（未選択の場合はランダム）
           </label>
           <select
             value={selectedPaper}
             onChange={(e) => setSelectedPaper(e.target.value)}
             className="w-full px-3 py-2 rounded-md bg-black/30 border border-[var(--card-border)] text-sm text-white focus:outline-none focus:border-indigo-500/50"
           >
-            <option value="">Random</option>
+            <option value="">ランダム</option>
             {papers.map((p) => (
               <option key={p.id} value={p.id}>
                 [{p.id}] {p.title.slice(0, 80)}...
@@ -117,7 +117,7 @@ export default function EnginePage() {
         {/* Strategy */}
         <div>
           <label className="block text-xs text-[var(--muted)] mb-2">
-            Search Strategy
+            検索戦略
           </label>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {strategies.map((s) => (
@@ -144,7 +144,7 @@ export default function EnginePage() {
         {/* Max Loops */}
         <div>
           <label className="block text-xs text-[var(--muted)] mb-1">
-            Max Loops
+            最大ループ数
           </label>
           <input
             type="number"
@@ -167,8 +167,8 @@ export default function EnginePage() {
           }`}
         >
           {status === "running"
-            ? "Running ReAct Loop..."
-            : "Run Contradiction Engine"}
+            ? "ReActループ実行中..."
+            : "矛盾発見エンジンを実行"}
         </button>
 
         {error && (
@@ -176,7 +176,7 @@ export default function EnginePage() {
             {error}
             {error.includes("OPENAI_API_KEY") || error.includes("API") ? (
               <p className="mt-1 text-[var(--muted)]">
-                Set OPENAI_API_KEY in environment variables to enable the engine.
+                エンジンを動かすには環境変数にOPENAI_API_KEYを設定してください。
               </p>
             ) : null}
           </div>
@@ -188,16 +188,16 @@ export default function EnginePage() {
         <div className="space-y-4">
           {/* Summary */}
           <div className="border border-[var(--card-border)] rounded-lg bg-[var(--card)] p-4">
-            <h2 className="text-sm font-medium text-white mb-2">Results</h2>
+            <h2 className="text-sm font-medium text-white mb-2">実行結果</h2>
             <div className="flex gap-6 text-xs text-[var(--muted)]">
               <span>
-                Questions found:{" "}
+                発見した問い:{" "}
                 <span className="text-white font-medium">
-                  {result.questions.length}
+                  {result.questions.length}件
                 </span>
               </span>
               <span>
-                Total steps:{" "}
+                総ステップ数:{" "}
                 <span className="text-white font-medium">
                   {result.totalSteps}
                 </span>
@@ -209,7 +209,7 @@ export default function EnginePage() {
           {result.questions.length > 0 && (
             <div className="space-y-3">
               <h3 className="text-sm font-medium text-white">
-                Discovered Contradictions
+                発見された矛盾
               </h3>
               {result.questions.map((q) => (
                 <QuestionCard

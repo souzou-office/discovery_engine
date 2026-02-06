@@ -9,10 +9,10 @@ export function EngineTrace({ steps }: { steps: ReActStep[] }) {
     <div className="border border-[var(--card-border)] rounded-lg bg-[var(--card)] overflow-hidden">
       <div className="px-4 py-3 border-b border-[var(--card-border)]">
         <h3 className="text-sm font-medium text-white">
-          ReAct Reasoning Trace
+          ReAct 推論トレース
         </h3>
         <p className="text-[10px] text-[var(--muted)] mt-0.5">
-          {steps.length} steps
+          {steps.length} ステップ
         </p>
       </div>
       <div className="p-4 space-y-3 max-h-[500px] overflow-y-auto">
@@ -58,10 +58,10 @@ export function StatusIndicator({
   status: "idle" | "running" | "completed" | "error";
 }) {
   const config = {
-    idle: { color: "bg-gray-400", label: "Idle" },
-    running: { color: "bg-blue-400 animate-pulse", label: "Running" },
-    completed: { color: "bg-green-400", label: "Completed" },
-    error: { color: "bg-red-400", label: "Error" },
+    idle: { color: "bg-gray-400", label: "待機中" },
+    running: { color: "bg-blue-400 animate-pulse", label: "実行中" },
+    completed: { color: "bg-green-400", label: "完了" },
+    error: { color: "bg-red-400", label: "エラー" },
   };
 
   const { color, label } = config[status];

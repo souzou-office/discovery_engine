@@ -35,7 +35,7 @@ export function QuestionCard({
           <div className="flex items-center gap-2 shrink-0">
             {question.noveltyIndicator && (
               <span className="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300">
-                NOVEL
+                新規発見
               </span>
             )}
             <ScoreBadge score={question.contradictionScore} />
@@ -43,11 +43,11 @@ export function QuestionCard({
         </div>
         <div className="mt-3 space-y-2">
           <div className="text-xs">
-            <span className="text-indigo-400 font-medium">Claim A: </span>
+            <span className="text-indigo-400 font-medium">主張A: </span>
             <span className="text-[var(--muted)]">{question.claimA}</span>
           </div>
           <div className="text-xs">
-            <span className="text-pink-400 font-medium">Claim B: </span>
+            <span className="text-pink-400 font-medium">主張B: </span>
             <span className="text-[var(--muted)]">{question.claimB}</span>
           </div>
         </div>
@@ -56,7 +56,7 @@ export function QuestionCard({
             {question.patternType}
           </span>
           <span>
-            Papers: {question.sourcePapers.join(", ")}
+            根拠論文: {question.sourcePapers.join(", ")}
           </span>
         </div>
       </div>
@@ -64,7 +64,7 @@ export function QuestionCard({
       {expanded && question.reasoningTrace.length > 0 && (
         <div className="border-t border-[var(--card-border)] p-4 bg-black/20">
           <h4 className="text-xs font-medium text-[var(--muted)] mb-2">
-            Reasoning Trace
+            推論過程
           </h4>
           <div className="space-y-2 max-h-80 overflow-y-auto">
             {question.reasoningTrace.map((step, i) => (

@@ -4,10 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const navItems = [
-  { href: "/", label: "Dashboard" },
-  { href: "/papers", label: "Papers" },
-  { href: "/engine", label: "Engine" },
-  { href: "/questions", label: "Questions" },
+  { href: "/", label: "ホーム" },
+  { href: "/papers", label: "論文" },
+  { href: "/engine", label: "エンジン" },
+  { href: "/questions", label: "問い候補" },
 ];
 
 export function Header() {
@@ -26,7 +26,7 @@ export function Header() {
                 Discovery Engine
               </h1>
               <p className="text-[10px] text-[var(--muted)]">
-                Scientific Contradiction Finder
+                科学的矛盾の自動発見
               </p>
             </div>
           </div>

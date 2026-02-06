@@ -49,7 +49,7 @@ export default function PapersPage() {
       });
       const data = await res.json();
       if (data.success) {
-        setFetchMessage(`${data.data.indexed} papers indexed successfully.`);
+        setFetchMessage(`${data.data.indexed}件の論文をインデックスしました。`);
         await loadPapers();
       } else {
         setFetchMessage(`Error: ${data.error}`);
@@ -84,28 +84,28 @@ export default function PapersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-white">Papers</h1>
+        <h1 className="text-xl font-bold text-white">論文一覧</h1>
         <p className="text-sm text-[var(--muted)] mt-1">
-          Indexed papers: {papers.length}
+          インデックス済み: {papers.length}件
         </p>
       </div>
 
       {/* Fetch from ArXiv */}
       <div className="border border-[var(--card-border)] rounded-lg bg-[var(--card)] p-4">
         <h2 className="text-sm font-medium text-white mb-3">
-          Fetch from ArXiv
+          ArXivから論文を取得
         </h2>
         <div className="flex flex-col sm:flex-row gap-2">
           <input
             type="text"
-            placeholder="Search query (e.g., 'dark matter', 'quantum gravity')"
+            placeholder="検索クエリ（例: 'dark matter', 'quantum gravity'）"
             value={fetchQuery}
             onChange={(e) => setFetchQuery(e.target.value)}
             className="flex-1 px-3 py-2 rounded-md bg-black/30 border border-[var(--card-border)] text-sm text-white placeholder-[var(--muted)] focus:outline-none focus:border-indigo-500/50"
           />
           <input
             type="number"
-            placeholder="Count"
+            placeholder="件数"
             value={fetchCount}
             onChange={(e) => setFetchCount(e.target.value)}
             className="w-20 px-3 py-2 rounded-md bg-black/30 border border-[var(--card-border)] text-sm text-white focus:outline-none focus:border-indigo-500/50"
@@ -115,25 +115,24 @@ export default function PapersPage() {
             disabled={fetchLoading}
             className="px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-sm text-white font-medium transition-colors shrink-0"
           >
-            {fetchLoading ? "Fetching..." : "Fetch"}
+            {fetchLoading ? "取得中..." : "取得"}
           </button>
         </div>
         {fetchMessage && (
           <p className="text-xs text-[var(--muted)] mt-2">{fetchMessage}</p>
         )}
         <p className="text-[10px] text-[var(--muted)] mt-2">
-          Requires OPENAI_API_KEY for embedding computation. Without it, mock
-          embeddings are used for demo.
+          埋め込み計算にはOPENAI_API_KEYが必要です。未設定の場合はデモ用のモック埋め込みが使用されます。
         </p>
       </div>
 
       {/* Vector Search */}
       <div className="border border-[var(--card-border)] rounded-lg bg-[var(--card)] p-4">
-        <h2 className="text-sm font-medium text-white mb-3">Vector Search</h2>
+        <h2 className="text-sm font-medium text-white mb-3">ベクトル検索</h2>
         <div className="flex gap-2">
           <input
             type="text"
-            placeholder="Search query (e.g., 'dark matter does not exist')"
+            placeholder="検索クエリ（例: 'dark matter does not exist'）"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleSearch()}
@@ -144,13 +143,13 @@ export default function PapersPage() {
             disabled={searchLoading}
             className="px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-sm text-white font-medium transition-colors"
           >
-            {searchLoading ? "Searching..." : "Search"}
+            {searchLoading ? "検索中..." : "検索"}
           </button>
         </div>
         {searchResults && (
           <div className="mt-4 space-y-3">
             <p className="text-xs text-[var(--muted)]">
-              {searchResults.length} results found
+              {searchResults.length}件の結果
             </p>
             {searchResults.map((r) => (
               <PaperCard
@@ -165,13 +164,12 @@ export default function PapersPage() {
 
       {/* Paper List */}
       <div>
-        <h2 className="text-sm font-medium text-white mb-3">All Papers</h2>
+        <h2 className="text-sm font-medium text-white mb-3">全論文</h2>
         {loading ? (
-          <p className="text-sm text-[var(--muted)]">Loading...</p>
+          <p className="text-sm text-[var(--muted)]">読み込み中...</p>
         ) : papers.length === 0 ? (
           <p className="text-sm text-[var(--muted)]">
-            No papers indexed yet. Fetch papers from ArXiv or demo data will be
-            loaded automatically.
+            まだ論文がインデックスされていません。ArXivから取得するか、デモデータが自動的に読み込まれます。
           </p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">

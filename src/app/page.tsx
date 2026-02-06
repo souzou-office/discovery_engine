@@ -63,7 +63,7 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="border border-[var(--card-border)] rounded-lg p-5 bg-[var(--card)]">
           <p className="text-[10px] uppercase tracking-wider text-[var(--muted)]">
-            Indexed Papers
+            インデックス済み論文
           </p>
           <p className="text-3xl font-bold text-white mt-1">
             {loading ? "-" : stats.paperCount}
@@ -72,12 +72,12 @@ export default function DashboardPage() {
             href="/papers"
             className="text-xs text-indigo-400 hover:text-indigo-300 mt-2 inline-block"
           >
-            View all &rarr;
+            一覧を見る &rarr;
           </Link>
         </div>
         <div className="border border-[var(--card-border)] rounded-lg p-5 bg-[var(--card)]">
           <p className="text-[10px] uppercase tracking-wider text-[var(--muted)]">
-            Questions Generated
+            生成された問い
           </p>
           <p className="text-3xl font-bold text-white mt-1">
             {loading ? "-" : stats.questionCount}
@@ -86,19 +86,19 @@ export default function DashboardPage() {
             href="/questions"
             className="text-xs text-indigo-400 hover:text-indigo-300 mt-2 inline-block"
           >
-            View all &rarr;
+            一覧を見る &rarr;
           </Link>
         </div>
         <div className="border border-[var(--card-border)] rounded-lg p-5 bg-[var(--card)]">
           <p className="text-[10px] uppercase tracking-wider text-[var(--muted)]">
-            Engine
+            エンジン
           </p>
-          <p className="text-3xl font-bold text-white mt-1">Contradiction</p>
+          <p className="text-3xl font-bold text-white mt-1">矛盾発見</p>
           <Link
             href="/engine"
             className="text-xs text-indigo-400 hover:text-indigo-300 mt-2 inline-block"
           >
-            Run engine &rarr;
+            エンジンを実行 &rarr;
           </Link>
         </div>
       </div>
@@ -106,12 +106,12 @@ export default function DashboardPage() {
       {/* Architecture Overview */}
       <div className="border border-[var(--card-border)] rounded-lg bg-[var(--card)] p-6">
         <h2 className="text-sm font-semibold text-white mb-4">
-          Architecture
+          アーキテクチャ
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="p-4 rounded-lg bg-black/20 border border-[var(--card-border)]">
             <div className="text-xs font-medium text-indigo-400 mb-1">
-              Data Layer
+              データ層
             </div>
             <p className="text-xs text-[var(--muted)] leading-relaxed">
               ArXiv APIから論文アブストラクトを取得。LaTeX数式を除去し、テキストのみをOpenAI
@@ -120,7 +120,7 @@ export default function DashboardPage() {
           </div>
           <div className="p-4 rounded-lg bg-black/20 border border-[var(--card-border)]">
             <div className="text-xs font-medium text-purple-400 mb-1">
-              Engine Layer
+              エンジン層
             </div>
             <p className="text-xs text-[var(--muted)] leading-relaxed">
               ReActループ（思考→検索→観察）でLLMが論文間の矛盾を探索。
@@ -129,7 +129,7 @@ export default function DashboardPage() {
           </div>
           <div className="p-4 rounded-lg bg-black/20 border border-[var(--card-border)]">
             <div className="text-xs font-medium text-pink-400 mb-1">
-              Output Layer
+              出力層
             </div>
             <p className="text-xs text-[var(--muted)] leading-relaxed">
               発見された矛盾を「問い候補」として構造化出力。
@@ -141,7 +141,7 @@ export default function DashboardPage() {
 
       {/* Quick Start */}
       <div className="border border-[var(--card-border)] rounded-lg bg-[var(--card)] p-6">
-        <h2 className="text-sm font-semibold text-white mb-4">Quick Start</h2>
+        <h2 className="text-sm font-semibold text-white mb-4">使い方</h2>
         <div className="space-y-3 text-xs text-[var(--muted)]">
           <div className="flex items-start gap-3">
             <span className="shrink-0 w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-[10px] font-bold">
@@ -149,7 +149,7 @@ export default function DashboardPage() {
             </span>
             <p>
               <Link href="/papers" className="text-indigo-400 hover:underline">
-                Papers
+                論文
               </Link>
               {" "}ページでデモ論文を確認、またはArXivから新しい論文を取得してインデックスに追加
             </p>
@@ -160,7 +160,7 @@ export default function DashboardPage() {
             </span>
             <p>
               <Link href="/engine" className="text-indigo-400 hover:underline">
-                Engine
+                エンジン
               </Link>
               {" "}ページで矛盾発見エンジンを起動。シード論文と検索戦略を選んでReActループを実行
             </p>
@@ -174,7 +174,7 @@ export default function DashboardPage() {
                 href="/questions"
                 className="text-indigo-400 hover:underline"
               >
-                Questions
+                問い候補
               </Link>
               {" "}ページで生成された「問い候補」を確認。矛盾度スコアと推論過程を検証
             </p>
@@ -185,7 +185,7 @@ export default function DashboardPage() {
       {/* Design Insight */}
       <div className="border border-indigo-500/20 rounded-lg bg-indigo-500/5 p-6">
         <h2 className="text-sm font-semibold text-indigo-300 mb-2">
-          Core Design Insight: Why Ignoring Math Works
+          核心的洞察：なぜ数式を無視しても機能するのか
         </h2>
         <p className="text-xs text-[var(--muted)] leading-relaxed">
           物理学の論文では、数式の意味は必ず自然言語でも説明される。
